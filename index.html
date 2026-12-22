@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Case study: an n8n-powered AI Business Operations Assistant for customer enquiry intake, lead analysis, email responses, and controlled follow-up automation.">
+  <meta name="theme-color" content="#101820">
+  <title>Goldbar AI Business Operations Assistant | Segun Festus Ajayi</title>
+  <style>
+    :root{--ink:#101820;--muted:#607080;--paper:#f5f7f8;--white:#fff;--line:#dfe6ea;--accent:#b8f36b;--accent2:#dff6c4;--blue:#173b50;--shadow:0 18px 50px rgba(16,24,32,.09)}
+    *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    a{color:inherit} .wrap{width:min(1120px,calc(100% - 40px));margin:auto}.topbar{padding:18px 0;border-bottom:1px solid var(--line);background:rgba(255,255,255,.82)}.nav{display:flex;justify-content:space-between;align-items:center;gap:20px}.brand{font-weight:800;letter-spacing:.02em}.brand span{color:#4d7d1c}.navlinks{display:flex;gap:22px;flex-wrap:wrap}.navlinks a{text-decoration:none;color:var(--muted);font-size:.9rem}.navlinks a:hover{color:var(--ink)}
+    .hero{padding:86px 0 72px;background:radial-gradient(circle at 85% 15%,#e5f7d3 0,transparent 28%),linear-gradient(135deg,#fff 0%,#f2f6f7 100%);border-bottom:1px solid var(--line)}.eyebrow{display:inline-flex;align-items:center;gap:9px;padding:7px 12px;border:1px solid #cfe2bc;border-radius:99px;background:#f4fbeD;color:#35551d;font-size:.78rem;font-weight:750;letter-spacing:.08em;text-transform:uppercase}.dot{width:8px;height:8px;background:#78b83d;border-radius:50%}h1{max-width:850px;margin:22px 0 18px;font-size:clamp(2.5rem,6vw,5.2rem);line-height:1.02;letter-spacing:-.055em}h1 em{font-style:normal;color:#527d26}.lead{max-width:740px;color:#52616d;font-size:1.16rem}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}.btn{display:inline-block;padding:12px 18px;border-radius:9px;text-decoration:none;font-weight:750;border:1px solid var(--ink)}.btn.primary{background:var(--ink);color:#fff}.btn.secondary{background:#fff}.meta{display:flex;gap:26px;flex-wrap:wrap;margin-top:42px;color:var(--muted);font-size:.9rem}.meta strong{display:block;color:var(--ink);font-size:.98rem}
+    section{padding:76px 0}.section-kicker{color:#628c35;font-weight:800;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase}h2{font-size:clamp(1.9rem,4vw,3rem);line-height:1.12;letter-spacing:-.04em;margin:10px 0 16px}.intro{max-width:760px;color:var(--muted);font-size:1.04rem}.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:18px;margin-top:30px}.card{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:0 5px 20px rgba(16,24,32,.035)}.card h3{margin:0 0 8px;font-size:1.12rem}.card p{margin:0;color:var(--muted)}.span4{grid-column:span 4}.span6{grid-column:span 6}.span8{grid-column:span 8}.span12{grid-column:span 12}.number{font-size:2rem;font-weight:850;letter-spacing:-.05em;color:#527d26;margin-bottom:8px}.tagrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.tag{font-size:.8rem;padding:6px 10px;border-radius:99px;background:#eef3f5;color:#40515c;border:1px solid #e0e7ea}
+    .dark{background:var(--ink);color:#fff}.dark .section-kicker{color:var(--accent)}.dark .intro{color:#b7c2c9}.dark .card{background:#172630;border-color:#2a3b46;box-shadow:none}.dark .card p{color:#c0cbd1}.dark .card h3{color:#fff}.dark .tag{background:#20343f;border-color:#304651;color:#dce6eb}
+    .flow{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:30px;align-items:stretch}.step{position:relative;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:13px;padding:18px 15px;min-height:150px}.step:not(:last-child):after{content:'→';position:absolute;right:-15px;top:42%;z-index:2;color:var(--accent);font-size:1.4rem;font-weight:900}.step small{display:block;color:#6b8d3b;font-weight:800;letter-spacing:.08em;text-transform:uppercase}.step strong{display:block;margin:8px 0}.step p{font-size:.88rem;color:var(--muted);margin:0}
+    .timeline{display:grid;gap:14px;margin-top:28px}.timeline article{display:grid;grid-template-columns:180px 1fr;gap:24px;padding:20px 0;border-top:1px solid var(--line)}.timeline h3{margin:0;font-size:1rem}.timeline p{margin:0;color:var(--muted)}.checklist{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:11px}.checklist li{display:flex;gap:10px;color:#d5e0e5}.checklist li:before{content:'✓';color:var(--accent);font-weight:900}
+    .evidence{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}.evidence .card{padding:20px}.evidence strong{display:block;font-size:1.7rem;letter-spacing:-.04em}.evidence span{font-size:.86rem;color:var(--muted)}
+    .callout{border-left:4px solid #9bd65b;background:#f0f7e9;padding:18px 20px;border-radius:0 12px 12px 0;color:#334b22;margin-top:24px}.footer{padding:34px 0;background:#0b1218;color:#c4cdd2}.footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.footer p{margin:0;font-size:.9rem}
+    @media(max-width:760px){.nav{align-items:flex-start;flex-direction:column}.hero{padding:60px 0}.span4,.span6,.span8{grid-column:span 12}.flow{grid-template-columns:1fr}.step{min-height:0}.step:not(:last-child):after{content:'↓';right:16px;top:auto;bottom:-20px}.timeline article{grid-template-columns:1fr;gap:5px}.evidence{grid-template-columns:1fr}.meta{gap:16px}}
+  </style>
+</head>
+<body>
+  <header class="topbar"><div class="wrap nav"><div class="brand">SEgun<span>.</span> / AUTOMATION PORTFOLIO</div><nav class="navlinks" aria-label="Main navigation"><a href="#overview">Overview</a><a href="#solution">Solution</a><a href="#workflow">Workflow</a><a href="#implementation">Implementation</a><a href="#contact">Contact</a></nav></div></header>
+  <main>
+    <section class="hero"><div class="wrap">
+      <div class="eyebrow"><i class="dot"></i> Featured automation case study</div>
+      <h1>Goldbar AI <em>Business Operations</em> Assistant</h1>
+      <p class="lead">An n8n-powered lead operations system that captures customer enquiries, validates submissions, analyses lead information, prepares timely responses, and manages controlled email follow-ups with Google Sheets as the operational record.</p>
+      <div class="hero-actions"><a class="btn primary" href="#overview">Explore the case study</a><a class="btn secondary" href="#implementation">View technical approach</a></div>
+      <div class="meta"><div><strong>Builder</strong>Segun Festus Ajayi</div><div><strong>Platform</strong>n8n · Google Workspace</div><div><strong>Project type</strong>AI-assisted business workflow</div><div><strong>Location</strong>Johannesburg, South Africa</div></div>
+    </div></section>
+
+    <section id="overview"><div class="wrap"><div class="section-kicker">01 / Project overview</div><h2>From incoming enquiry to structured follow-through.</h2><p class="intro">The project addresses a common operational gap: customer enquiries can arrive with incomplete information, require manual review, and get lost when follow-up depends on someone remembering to send it. The solution turns those steps into a traceable workflow with validation, routing, email communication, and follow-up controls.</p>
+      <div class="grid">
+        <article class="card span4"><div class="number">01</div><h3>The challenge</h3><p>Enquiries need consistent validation, prioritisation, recordkeeping, customer acknowledgement, and follow-up. Manual handling makes omissions and inconsistent responses more likely.</p></article>
+        <article class="card span4"><div class="number">02</div><h3>The approach</h3><p>Build connected n8n workflows that process valid and invalid submissions differently, maintain a Google Sheets record, and send email actions through Gmail.</p></article>
+        <article class="card span4"><div class="number">03</div><h3>The outcome</h3><p>A tested automation flow with separate lead logs, customer and internal notifications, and a follow-up process that enforces a maximum of three attempts.</p></article>
+      </div>
+    </div></section>
+
+    <section class="dark" id="solution"><div class="wrap"><div class="section-kicker">02 / Solution capabilities</div><h2>Operational automation with guardrails.</h2><p class="intro">The system is organised around clear decisions and traceable outcomes rather than simply connecting apps together.</p>
+      <div class="grid">
+        <article class="card span6"><h3>Enquiry intake and validation</h3><p>Accept customer enquiry data, check required fields and validity, and route each submission to the appropriate processing path.</p><div class="tagrow"><span class="tag">Input validation</span><span class="tag">Error handling</span><span class="tag">Conditional routing</span></div></article>
+        <article class="card span6"><h3>Lead analysis and response preparation</h3><p>Structure lead information, derive lead-related fields, and prepare a relevant customer response for the valid-enquiry path.</p><div class="tagrow"><span class="tag">Lead analysis</span><span class="tag">Response generation</span><span class="tag">Prioritisation fields</span></div></article>
+        <article class="card span6"><h3>Centralised recordkeeping</h3><p>Write valid leads to <strong>Customer_Leads</strong> and invalid submissions to <strong>Invalid_Enquiries</strong> for visibility and review.</p><div class="tagrow"><span class="tag">Google Sheets</span><span class="tag">Separate data paths</span><span class="tag">Status tracking</span></div></article>
+        <article class="card span6"><h3>Automated email communication</h3><p>Send customer acknowledgements for valid enquiries and an internal alert when an enquiry fails validation.</p><div class="tagrow"><span class="tag">Gmail</span><span class="tag">Customer acknowledgement</span><span class="tag">Internal alert</span></div></article>
+      </div>
+    </div></section>
+
+    <section id="workflow"><div class="wrap"><div class="section-kicker">03 / Workflow architecture</div><h2>Two connected operational flows.</h2><p class="intro">The intake process handles new submissions. A separate scheduled workflow checks existing leads and sends follow-ups only when the eligibility rules allow it.</p>
+      <h3 style="margin-top:32px">A. Customer enquiry intake</h3>
+      <div class="flow">
+        <div class="step"><small>Step 01</small><strong>Enquiry received</strong><p>Capture customer and service details.</p></div>
+        <div class="step"><small>Step 02</small><strong>Validate data</strong><p>Check required information and validity.</p></div>
+        <div class="step"><small>Step 03</small><strong>Route enquiry</strong><p>Separate valid and invalid submissions.</p></div>
+        <div class="step"><small>Step 04</small><strong>Record and respond</strong><p>Update the relevant sheet and send the correct email action.</p></div>
+        <div class="step"><small>Step 05</small><strong>Track the lead</strong><p>Maintain status and follow-up information.</p></div>
+      </div>
+      <h3 style="margin-top:44px">B. Scheduled follow-up automation</h3>
+      <div class="flow">
+        <div class="step"><small>Step 01</small><strong>Schedule trigger</strong><p>Start the scheduled follow-up check.</p></div>
+        <div class="step"><small>Step 02</small><strong>Get lead rows</strong><p>Retrieve matching records from Customer_Leads.</p></div>
+        <div class="step"><small>Step 03</small><strong>Check eligibility</strong><p>Evaluate reply state and follow-up count.</p></div>
+        <div class="step"><small>Step 04</small><strong>Send follow-up</strong><p>Prepare and send the email when eligible.</p></div>
+        <div class="step"><small>Step 05</small><strong>Update record</strong><p>Save status, timestamps, count, and next due date.</p></div>
+      </div>
+      <div class="callout"><strong>Control rule:</strong> the follow-up logic enforces a maximum of three attempts. A lead that has reached the limit is marked ineligible for another follow-up.</div>
+    </div></section>
+
+    <section class="dark" id="implementation"><div class="wrap"><div class="section-kicker">04 / Technical implementation</div><h2>Built with practical no-code and low-code components.</h2><p class="intro">The implementation combines visual workflow orchestration with JavaScript expressions for validation, eligibility decisions, counters, and date calculations.</p>
+      <div class="grid">
+        <article class="card span4"><h3>Workflow orchestration</h3><p>n8n Schedule Trigger, conditional IF routing, Code nodes, and connected application nodes.</p></article>
+        <article class="card span4"><h3>Data layer</h3><p>Google Sheets documents and sheets used as the lead database and invalid-enquiry log.</p></article>
+        <article class="card span4"><h3>Communication</h3><p>Gmail send-message actions for customer acknowledgements, internal alerts, and follow-up emails.</p></article>
+      </div>
+      <div class="timeline">
+        <article><h3>Validation and routing</h3><p>Valid enquiries are appended to <strong>Customer_Leads</strong>; invalid enquiries are recorded in <strong>Invalid_Enquiries</strong>, flagged for action, and trigger an internal alert.</p></article>
+        <article><h3>Follow-up eligibility</h3><p>A Code node evaluates the lead's follow-up count and eligibility, then passes a boolean decision to an IF node.</p></article>
+        <article><h3>Follow-up state update</h3><p>The successful path updates the lead record with email status, follow-up status, last-contacted timestamp, customer-replied state, next due date, and incremented follow-up count.</p></article>
+        <article><h3>Testing approach</h3><p>Test records were used to exercise valid and invalid intake paths, email actions, row updates, follow-up count progression, and the maximum-attempt eligibility boundary.</p></article>
+      </div>
+    </div></section>
+
+    <section><div class="wrap"><div class="section-kicker">05 / Test evidence</div><h2>Observed results from the latest execution.</h2><p class="intro">The latest follow-up test for lead <strong>TEST-MAX-001</strong> returned a successful Gmail send and a successful Google Sheets row update.</p>
+      <div class="evidence">
+        <article class="card"><strong>3 / 3</strong><span>Follow-up count reached the configured maximum.</span></article>
+        <article class="card"><strong>SENT</strong><span>Gmail send operation returned a successful message result.</span></article>
+        <article class="card"><strong>Updated</strong><span>Google Sheets returned the updated lead status and follow-up fields.</span></article>
+      </div>
+      <div class="grid">
+        <article class="card span6"><h3>Latest test record</h3><p>Lead ID: <strong>TEST-MAX-001</strong><br>Follow-up status: <strong>FOLLOW_UP_SENT</strong><br>Email status: <strong>SENT</strong><br>Follow-up count: <strong>3</strong><br>Customer replied: <strong>false</strong></p></article>
+        <article class="card span6"><h3>What this demonstrates</h3><p>The email action completed, the record was updated, and the follow-up counter advanced to the configured maximum. The eligibility logic had also returned an ineligible decision when the maximum count was already reached.</p></article>
+      </div>
+      <p class="intro" style="font-size:.88rem;margin-top:22px">Evidence note: these are observed workflow test results, not claims of production deployment, customer adoption, revenue impact, or measured time savings.</p>
+    </div></section>
+
+    <section class="dark"><div class="wrap"><div class="section-kicker">06 / Skills demonstrated</div><h2>Workflow design, integration, and operational thinking.</h2>
+      <div class="tagrow"><span class="tag">n8n automation</span><span class="tag">Workflow architecture</span><span class="tag">JavaScript expressions</span><span class="tag">Conditional logic</span><span class="tag">Data validation</span><span class="tag">Google Sheets integration</span><span class="tag">Gmail integration</span><span class="tag">Lead lifecycle management</span><span class="tag">Error routing</span><span class="tag">Testing and debugging</span><span class="tag">Business process automation</span><span class="tag">AI-assisted operations</span></div>
+      <ul class="checklist"><li>Translated a business process into modular automated workflows.</li><li>Designed separate paths for valid and invalid customer data.</li><li>Connected workflow logic to operational records and email communication.</li><li>Implemented a bounded follow-up process with eligibility controls.</li><li>Tested node outputs and verified downstream data updates.</li></ul>
+    </div></section>
+
+    <section id="contact"><div class="wrap"><div class="section-kicker">07 / About the builder</div><h2>Segun Festus Ajayi</h2><p class="intro">Graphic designer and social media manager transitioning into cybersecurity and AI-enabled workflow automation. This project demonstrates practical experience designing, integrating, testing, and documenting business workflows using n8n and Google Workspace.</p>
+      <div class="grid"><article class="card span8"><h3>Project status</h3><p>Core workflow paths and the latest follow-up update test have been exercised. Before using this as a live business system, remove test-only filters, confirm the production schedule and due-date conditions, validate duplicate-send protection, and run an end-to-end test with controlled records.</p></article><article class="card span4"><h3>Target opportunity</h3><p>AI Workflow Specialist<br>Automation Builder<br>Junior Workflow Automation</p></article></div>
+    </div></section>
+  </main>
+  <footer class="footer"><div class="wrap"><p>© <span id="year">2026</span> Segun Festus Ajayi · Automation Portfolio</p><p>Goldbar AI Business Operations Assistant · n8n case study</p></div></footer>
+</body>
+</html>
